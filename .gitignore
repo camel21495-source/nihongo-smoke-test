@@ -1,0 +1,17 @@
+# 运行时复制产物（由 scripts/sync_www.py 自动生成）
+www/
+
+# Node 依赖
+node_modules/
+
+# Tauri / Rust 构建与自动生成目录
+src-tauri/target/
+src-tauri/gen/
+
+# Android 签名密钥（严禁提交到仓库）
+*.jks
+keystore.properties
+
+# Python 缓存
+__pycache__/
+*.pyc

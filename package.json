@@ -1,0 +1,19 @@
+{
+  "name": "jp-learning-pwa-smoke-demo",
+  "version": "0.1.0",
+  "private": true,
+  "description": "微缩全链路冒烟测试版日语学习纯静态离线 PWA（含 Tauri 2 双端云构建骨架）",
+  "license": "AGPL-3.0-only",
+  "scripts": {
+    "serve": "python -m http.server 8080",
+    "qa": "python scripts/qa_check.py",
+    "handoff": "python scripts/export_handoff.py",
+    "verdict": "python scripts/apply_verdict.py",
+    "build-pack": "python scripts/build_pack.py",
+    "sync:www": "python scripts/sync_www.py",
+    "tauri": "tauri"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.13.0"
+  }
+}

@@ -1,0 +1,339 @@
+{
+  "pack_version": "1.0.1",
+  "built_at": "2026-12-28T10:40:13.463612+00:00",
+  "license_notice": "代码 AGPL-3.0-only；原创讲解与例句 CC BY-NC-SA 4.0；绝不托管商业词典。",
+  "pipeline_stats": {
+    "seed_vocab": 10,
+    "seed_grammar": 3,
+    "verified": 5,
+    "dispute_remaining": 0,
+    "quarantined": 1
+  },
+  "vocab": [
+    {
+      "id": "w_0001",
+      "type": "vocab",
+      "level": "N5",
+      "kanji": "食べる",
+      "kana": "たべる",
+      "pos": "verb_ichidan",
+      "pitch_accent": 2,
+      "pitch_source": "demo_seed",
+      "meaning_zh": "吃；进食",
+      "word_layer": "wago",
+      "match_hint": "食べ",
+      "tags": [],
+      "status": "active",
+      "examples": [
+        {
+          "draft_id": "d_0001",
+          "example_ja": "朝ごはんを食べてから学校に行きます。",
+          "example_zh": "吃完早饭再去学校。 [v1.0.1修订]",
+          "qa_status": "lint_passed",
+          "etymology_tier": "unknown",
+          "anchor_source": ""
+        },
+        {
+          "draft_id": "bad_0002",
+          "example_ja": "今日は朝ごはんにパンを食べた。",
+          "example_zh": "今天早饭吃了面包。",
+          "qa_status": "web_arbitrated_passed",
+          "etymology_tier": "unknown",
+          "anchor_source": ""
+        }
+      ],
+      "example_ja": "朝ごはんを食べてから学校に行きます。",
+      "example_zh": "吃完早饭再去学校。 [v1.0.1修订]",
+      "qa_status": "lint_passed"
+    },
+    {
+      "id": "w_0002",
+      "type": "vocab",
+      "level": "N5",
+      "kanji": "美しい",
+      "kana": "うつくしい",
+      "pos": "adj_i",
+      "pitch_accent": 4,
+      "pitch_source": "demo_seed",
+      "meaning_zh": "美丽；优美",
+      "word_layer": "wago",
+      "match_hint": "美し",
+      "tags": [],
+      "status": "active",
+      "examples": [],
+      "qa_status": "seed_only"
+    },
+    {
+      "id": "w_0003",
+      "type": "vocab",
+      "level": "N4",
+      "kanji": "約束",
+      "kana": "やくそく",
+      "pos": "noun_suru",
+      "pitch_accent": 0,
+      "pitch_source": "demo_seed",
+      "meaning_zh": "约定；诺言",
+      "word_layer": "kango",
+      "match_hint": "約束",
+      "tags": [],
+      "status": "active",
+      "examples": [],
+      "qa_status": "seed_only"
+    },
+    {
+      "id": "w_0004",
+      "type": "vocab",
+      "level": "N5",
+      "kanji": "旅行",
+      "kana": "りょこう",
+      "pos": "noun_suru",
+      "pitch_accent": 0,
+      "pitch_source": "demo_seed",
+      "meaning_zh": "旅行；旅游",
+      "word_layer": "kango",
+      "on_layer_note": "行：汉音（こう）",
+      "match_hint": "旅行",
+      "tags": [
+        "多音字对比",
+        "行"
+      ],
+      "status": "active",
+      "examples": [
+        {
+          "draft_id": "d_0002",
+          "example_ja": "夏休みに北海道へ旅行する計画を立てている。",
+          "example_zh": "正在制定暑假去北海道旅行的计划。",
+          "qa_status": "lint_passed",
+          "etymology_tier": "component",
+          "anchor_source": "seed_vocab"
+        }
+      ],
+      "example_ja": "夏休みに北海道へ旅行する計画を立てている。",
+      "example_zh": "正在制定暑假去北海道旅行的计划。",
+      "qa_status": "lint_passed"
+    },
+    {
+      "id": "w_0005",
+      "type": "vocab",
+      "level": "N3",
+      "kanji": "行列",
+      "kana": "ぎょうれつ",
+      "pos": "noun",
+      "pitch_accent": 0,
+      "pitch_source": "demo_seed",
+      "meaning_zh": "排队；队列",
+      "word_layer": "kango",
+      "on_layer_note": "行：吴音（ぎょう）",
+      "match_hint": "行列",
+      "tags": [
+        "多音字对比",
+        "行"
+      ],
+      "status": "active",
+      "examples": [],
+      "qa_status": "seed_only"
+    },
+    {
+      "id": "w_0006",
+      "type": "vocab",
+      "level": "N3",
+      "kanji": "確認",
+      "kana": "かくにん",
+      "pos": "noun_suru",
+      "pitch_accent": 0,
+      "pitch_source": "demo_seed",
+      "meaning_zh": "确认；核实",
+      "word_layer": "kango",
+      "match_hint": "確認",
+      "tags": [],
+      "status": "active",
+      "examples": [
+        {
+          "draft_id": "bad_0001",
+          "example_ja": "朝、電車で学校へ行ってから、提出する書類の内容を確認する。",
+          "example_zh": "早上坐电车去学校后，确认要提交的文件内容。",
+          "qa_status": "web_arbitrated_passed",
+          "etymology_tier": "unknown",
+          "anchor_source": ""
+        }
+      ],
+      "example_ja": "朝、電車で学校へ行ってから、提出する書類の内容を確認する。",
+      "example_zh": "早上坐电车去学校后，确认要提交的文件内容。",
+      "qa_status": "web_arbitrated_passed"
+    },
+    {
+      "id": "w_0007",
+      "type": "vocab",
+      "level": "N3",
+      "kanji": "確かめる",
+      "kana": "たしかめる",
+      "pos": "verb_ichidan",
+      "pitch_accent": 4,
+      "pitch_source": "demo_seed",
+      "meaning_zh": "确认；查明",
+      "word_layer": "wago",
+      "match_hint": "確かめ",
+      "tags": [],
+      "status": "active",
+      "examples": [],
+      "qa_status": "seed_only"
+    },
+    {
+      "id": "w_0008",
+      "type": "vocab",
+      "level": "N2",
+      "kanji": "見当",
+      "kana": "けんとう",
+      "pos": "noun",
+      "pitch_accent": 3,
+      "pitch_source": "demo_seed",
+      "meaning_zh": "估计；头绪；大致方向",
+      "word_layer": "kango",
+      "match_hint": "見当",
+      "tags": [],
+      "status": "active",
+      "examples": [],
+      "qa_status": "seed_only"
+    },
+    {
+      "id": "w_0009",
+      "type": "vocab",
+      "level": "N1",
+      "kanji": "把握",
+      "kana": "はあく",
+      "pos": "noun_suru",
+      "pitch_accent": 0,
+      "pitch_source": "demo_seed",
+      "meaning_zh": "把握；掌握（全局）",
+      "word_layer": "kango",
+      "match_hint": "把握",
+      "tags": [],
+      "status": "active",
+      "examples": [],
+      "qa_status": "seed_only"
+    },
+    {
+      "id": "w_0010",
+      "type": "vocab",
+      "level": "N1",
+      "kanji": "曖昧",
+      "kana": "あいまい",
+      "pos": "adj_na",
+      "pitch_accent": 0,
+      "pitch_source": "demo_seed",
+      "meaning_zh": "暧昧；含糊不清",
+      "word_layer": "kango",
+      "match_hint": "曖昧",
+      "tags": [],
+      "status": "active",
+      "examples": [],
+      "qa_status": "seed_only"
+    }
+  ],
+  "grammar": [
+    {
+      "id": "g_0001",
+      "type": "grammar",
+      "level": "N4",
+      "pattern": "～てしまう",
+      "meaning_zh": "（动作）彻底完成；不小心/遗憾地做了某事",
+      "match_hint": "てしま",
+      "confusable_ids": [],
+      "four_stage": {
+        "origin": "实词本义：来自补助动词「仕舞う（しまう）」，原意为“收尾、把事情做完收好”。",
+        "shift": "文法化路径：从具体的“收拾完毕”虚化为接在动词て形后，表示动作彻底到达终点，并进一步引申出“木已成舟、无法挽回”的遗憾或无意之感。",
+        "modern_usage": "现代接续与核心义：动词て形 + しまう（口语常音变为 ～ちゃう / ～じゃう）。既可表“全部做完”，也常表“糟糕，不小心……”。",
+        "nuance": "语感提示：是否带遗憾感取决于语境——做完作业是中性完结，吃光别人布丁或忘带伞则带强烈懊悔。"
+      },
+      "example_ja": "うっかり冷蔵庫のプリンを全部食べてしまった。",
+      "example_zh": "一不小心把冰箱里的布丁全吃光了。",
+      "quiz": {
+        "question": "電車の中に傘を忘れて（　　）。",
+        "options": [
+          "しまった",
+          "おいた",
+          "みた",
+          "きた"
+        ],
+        "answer_index": 0,
+        "explanation": "“把伞忘在电车里”属于无意且带遗憾的结果，应选用表示遗憾/完结的「てしまった」。"
+      },
+      "status": "active",
+      "qa_status": "lint_passed",
+      "verified_examples": [
+        {
+          "draft_id": "d_0003",
+          "example_ja": "うっかり冷蔵庫のプリンを全部食べてしまった。",
+          "example_zh": "一不小心把冰箱里的布丁全吃光了。",
+          "qa_status": "lint_passed"
+        }
+      ]
+    },
+    {
+      "id": "g_0002",
+      "type": "grammar",
+      "level": "N3",
+      "pattern": "～はずだ",
+      "meaning_zh": "按客观依据推算理应如此；应该……",
+      "match_hint": "はずだ",
+      "confusable_ids": [
+        "g_0003"
+      ],
+      "four_stage": {
+        "origin": "实词本义：来自名词「筈（はず）」，原指弓箭尾部扣住弓弦的凹槽（箭筈），引申为“严丝合缝、理所当然的契合”。",
+        "shift": "文法化路径：从物理上的“弦与箭尾精确吻合”，虚化为逻辑上的“根据已知客观条件推算，结果理应如此”。",
+        "modern_usage": "现代接续与核心义：简体修饰形（な形容词+な / 名词+の）+ はずだ。用于基于时刻表、约定、常识等客观依据做出把握较高的推测。",
+        "nuance": "易混辨析：对比「～わけだ」（g_0003）。「はずだ」侧重“还没亲眼看到结果，但按理应该如此”；「わけだ」侧重“看到既成事实后，理清原因恍然大悟”。"
+      },
+      "example_ja": "彼はもう駅を出たと言っていたから、あと10分で着くはずだ。",
+      "example_zh": "他说已经出车站了，所以按理说再过10分钟就该到了。",
+      "quiz": {
+        "question": "先週メールを送ったから、田中さんはもう日程を知っている（　　）。",
+        "options": [
+          "はずだ",
+          "わけだ",
+          "せいだ",
+          "ばかりだ"
+        ],
+        "answer_index": 0,
+        "explanation": "根据“上周发了邮件”这一客观依据推算对方理应知情，属于未当面确认的合理推测，用「はずだ」。"
+      },
+      "status": "active",
+      "qa_status": "seed_only",
+      "verified_examples": []
+    },
+    {
+      "id": "g_0003",
+      "type": "grammar",
+      "level": "N3",
+      "pattern": "～わけだ",
+      "meaning_zh": "难怪；理清因果后恍然大悟；也就是说",
+      "match_hint": "わけだ",
+      "confusable_ids": [
+        "g_0002"
+      ],
+      "four_stage": {
+        "origin": "实词本义：来自名词「訳（わけ）」（动词「分く」的连用形），原意为“分开理清条理、缘由、道理”。",
+        "shift": "文法化路径：从“条分缕析的缘由”虚化为句末形式名词，表示把前因后果梳理通顺后得出的自然结论或恍然大悟。",
+        "modern_usage": "现代接续与核心义：简体修饰形（な形容词+な / 名词+の）+ わけだ。常用于听到某个原因后，对眼前已发生的事实表示“怪不得……”。",
+        "nuance": "易混辨析：对比「～はずだ」（g_0002）。「わけだ」面对的通常是已经成立或显而易见的事实，重在“理顺因果”；「はずだ」重在“按依据推算预期”。"
+      },
+      "example_ja": "毎日3時間も練習していたなら、急に上手になるわけだ。",
+      "example_zh": "如果每天都练习3个小时的话，难怪突然进步这么快。",
+      "quiz": {
+        "question": "ここは海抜が高いから、夏でもこんなに涼しい（　　）。",
+        "options": [
+          "わけだ",
+          "はずがない",
+          "ところだ",
+          "つもりだ"
+        ],
+        "answer_index": 0,
+        "explanation": "“这里海拔高”解释了眼前“夏天也这么凉快”的既成事实，表达恍然大悟的因果结论，用「わけだ」。"
+      },
+      "status": "active",
+      "qa_status": "seed_only",
+      "verified_examples": []
+    }
+  ]
+}

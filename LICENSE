@@ -1,0 +1,24 @@
+GNU AFFERO GENERAL PUBLIC LICENSE
+Version 3, 19 November 2007
+
+Copyright (C) 2026 NihongoSmokeTest Contributors
+
+This program is free software: you can redistribute it and/or modify
+it under the terms of the GNU Affero General Public License as published by
+the Free Software Foundation, either version 3 of the License, or
+(at your option) any later version.
+
+This program is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+GNU Affero General Public License for more details.
+
+You should have received a copy of the GNU Affero General Public License
+along with this program.  If not, see <https://www.gnu.org/licenses/>.
+
+---
+补充说明（四类授权边界，详见 README.md）：
+1. 程序代码：AGPL-3.0-only（本文件占位说明，正式发布时可替换为 GNU 官方完整 AGPL-3.0 全文）。
+2. 项目原创讲解与例句：CC BY-NC-SA 4.0。
+3. 第三方开源底库：保留原协议与署名。
+4. 商业词典红线：本仓库绝不托管任何商业词典正文。

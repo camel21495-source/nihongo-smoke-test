@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#2f5bea" />
+  <title>日语学习 PWA · 微缩全链路冒烟测试版</title>
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <h1>日语学习 PWA</h1>
+        <span id="packVersionBadge" class="badge badge-primary">数据包未加载</span>
+      </div>
+      <div class="hotupdate-bar">
+        <button id="btnToggleHotUpdate" class="btn btn-accent" type="button">
+          模拟热更新：切换到 v1.0.1
+        </button>
+      </div>
+    </div>
+    <nav class="tabs" aria-label="主导航">
+      <button class="tab active" data-tab="lookup" type="button">查词</button>
+      <button class="tab" data-tab="study" type="button">背词</button>
+      <button class="tab" data-tab="grammar" type="button">语法卡</button>
+      <button class="tab" data-tab="quiz" type="button">做题</button>
+      <button class="tab" data-tab="sync" type="button">同步与备份</button>
+      <button class="tab" data-tab="about" type="button">关于 / 状态</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <div id="globalNotice" class="notice hidden" role="status"></div>
+
+    <!-- 1. 查词 -->
+    <section id="tab-lookup" class="panel active">
+      <div class="card">
+        <h2>查词与变形还原</h2>
+        <p class="muted">
+          支持查汉字、假名、变形词还原（如 <code>食べた</code>、<code>食べて</code>、<code>美しくない</code>）及多音字对比（如查 <code>行</code>）。
+        </p>
+        <div class="search-row">
+          <input id="searchInput" type="search" placeholder="输入汉字、假名、变形词或单字（如：食べた / 美しくない / 行）" />
+          <button id="btnClearSearch" class="btn btn-ghost" type="button">清空</button>
+        </div>
+        <div class="quick-chips">
+          <span class="muted">快捷测试：</span>
+          <button class="chip" data-query="食べた" type="button">食べた</button>
+          <button class="chip" data-query="食べて" type="button">食べて</button>
+          <button class="chip" data-query="美しくない" type="button">美しくない</button>
+          <button class="chip" data-query="行" type="button">行（汉音/吴音对比）</button>
+          <button class="chip" data-query="確認" type="button">確認</button>
+        </div>
+        <div id="deinflectHint" class="deinflect-hint hidden"></div>
+      </div>
+      <div id="lookupResults" class="card-list"></div>
+    </section>
+
+    <!-- 2. 背词（物理分离进度） -->
+    <section id="tab-study" class="panel">
+      <div class="card">
+        <div class="row-between">
+          <h2>背词翻卡（静态词库与进度物理分离）</h2>
+          <span id="studyCounter" class="badge">0 / 0</span>
+        </div>
+        <p class="muted">
+          本地仅持久化 <code>id</code>、复习间隔/次数、<code>updated_at</code> 与个人笔记，绝不保存词条释义正文。
+        </p>
+        <div id="flashcardBox" class="flashcard"></div>
+        <div class="study-actions">
+          <button id="btnPrevCard" class="btn btn-ghost" type="button">上一张</button>
+          <button id="btnFlipCard" class="btn btn-primary" type="button">翻卡查看释义与例句</button>
+          <button id="btnNextCard" class="btn btn-ghost" type="button">下一张</button>
+        </div>
+        <div class="review-grade-row">
+          <span class="muted">记录本次复习：</span>
+          <button class="btn btn-warn" data-grade="again" type="button">重来（间隔 1 天）</button>
+          <button class="btn btn-ok" data-grade="good" type="button">认识（间隔翻倍）</button>
+        </div>
+        <div class="note-editor">
+          <label for="cardNoteInput"><strong>个人笔记（仅按词条 id 独立保存）</strong></label>
+          <textarea id="cardNoteInput" rows="3" placeholder="在这里写下助记、易混点或自定义例句，热更新切换词库包后不会丢失……"></textarea>
+          <div class="row-between">
+            <span id="cardProgressMeta" class="muted"></span>
+            <button id="btnSaveNote" class="btn btn-primary" type="button">保存笔记</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. 语法卡 -->
+    <section id="tab-grammar" class="panel">
+      <div class="card">
+        <h2>四段式文法化语法卡</h2>
+        <p class="muted">从实词本义到现代语法的演化链路，支持易混语法双向互链与随堂 1 题。</p>
+      </div>
+      <div id="grammarList" class="card-list"></div>
+    </section>
+
+    <!-- 4. 做题 -->
+    <section id="tab-quiz" class="panel">
+      <div class="card">
+        <div class="row-between">
+          <h2>随堂测验</h2>
+          <div class="mode-switch" role="group" aria-label="做题模式">
+            <button id="btnModeReview" class="btn btn-primary" type="button">正式复习（更新间隔）</button>
+            <button id="btnModeFree" class="btn btn-ghost" type="button">自由刷题（不改间隔）</button>
+          </div>
+        </div>
+        <p id="quizModeDesc" class="muted">当前为【正式复习】模式：作答后会更新对应词条/语法卡的下次复习间隔与时间戳。</p>
+        <div id="quizContainer"></div>
+      </div>
+    </section>
+
+    <!-- 5. 同步与备份 -->
+    <section id="tab-sync" class="panel">
+      <div class="card">
+        <h2>本地进度同步与备份</h2>
+        <p class="muted">
+          导入 <code>.json</code> 时按 <code>id + updated_at</code> 智能合并：仅当导入记录的时间戳更新时才覆盖本地，旧时间戳绝不覆盖新笔记。
+        </p>
+        <div class="sync-buttons">
+          <button id="btnExportJson" class="btn btn-primary" type="button">一键导出进度 (.json)</button>
+          <label class="btn btn-accent file-label">
+            一键导入进度 (.json)
+            <input id="inputImportJson" type="file" accept=".json,application/json" hidden />
+          </label>
+          <button id="btnExportMd" class="btn btn-ok" type="button">一键导出学习笔记 (.md)</button>
+        </div>
+        <div id="syncStatusMsg" class="notice hidden"></div>
+      </div>
+      <div class="card">
+        <h3>当前持久化原始数据预览（仅含 id / 间隔 / 时间戳 / 笔记）</h3>
+        <pre id="progressRawPreview" class="code-box"></pre>
+      </div>
+    </section>
+
+    <!-- 6. 关于 / 状态页 -->
+    <section id="tab-about" class="panel">
+      <div class="card">
+        <h2>管线状态与 QA 诚实标签</h2>
+        <div id="pipelineStatsGrid" class="stats-grid"></div>
+        <div id="qaLabelBreakdown" class="qa-breakdown"></div>
+      </div>
+      <div class="card">
+        <h2>纠错反馈与开源致谢</h2>
+        <p class="muted">发现声调、例句或释义问题？点击下方按钮预填 GitHub Issue 纠错单：</p>
+        <div class="link-row">
+          <a id="githubIssueLink" class="btn btn-primary" target="_blank" rel="noopener noreferrer" href="#">
+            提交 GitHub Issue 纠错（预填模板）
+          </a>
+        </div>
+        <hr class="divider" />
+        <h3>支持本项目（捐赠占位入口）</h3>
+        <div class="link-row">
+          <a class="btn btn-accent" href="https://afdian.com/" target="_blank" rel="noopener noreferrer">爱发电（占位入口）</a>
+          <a class="btn btn-ghost" href="https://ko-fi.com/" target="_blank" rel="noopener noreferrer">Ko-fi（占位入口）</a>
+        </div>
+        <hr class="divider" />
+        <h3>四类合规与授权说明</h3>
+        <ul class="license-list">
+          <li><strong>程序代码</strong>：AGPL-3.0-only</li>
+          <li><strong>项目原创讲解与例句</strong>：CC BY-NC-SA 4.0</li>
+          <li><strong>第三方开源底库</strong>：保留原协议与署名</li>
+          <li><strong>商业词典红线</strong>：仓库绝不托管任何商业词典正文</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <script src="./app.js"></script>
+</body>
+</html>

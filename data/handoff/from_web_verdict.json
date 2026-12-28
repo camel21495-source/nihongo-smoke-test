@@ -1,0 +1,21 @@
+{
+  "batch_id": "smoke_batch_01",
+  "verdicts": [
+    {
+      "draft_id": "bad_0001",
+      "lock_id": "w_0006",
+      "decision": "REWRITE",
+      "revised_example_ja": "朝、電車で学校へ行ってから、提出する書類の内容を確認する。",
+      "revised_example_zh": "早上坐电车去学校后，确认要提交的文件内容。",
+      "reason": "原例句混入简体中文特有字（电、车、认、确）且缺失目标词「確認」，语义也不够自然。已改写为纯净现代日语例句并包含「確認」。"
+    },
+    {
+      "draft_id": "bad_0002",
+      "lock_id": "w_0001",
+      "decision": "REWRITE",
+      "revised_example_ja": "今日は朝ごはんにパンを食べた。",
+      "revised_example_zh": "今天早饭吃了面包。",
+      "reason": "原草稿篡改了只读假名字段（回流时须按底库锁定值「たべる」覆写），且例句遗漏目标词「食べ」。已改写为包含「食べ」的自然现代日语例句。"
+    }
+  ]
+}

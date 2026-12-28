@@ -1,0 +1,21 @@
+{
+  "latest_version": "1.0.0",
+  "built_at": "2026-12-28T10:40:13.463612+00:00",
+  "available_packs": [
+    {
+      "version": "1.0.0",
+      "file": "data/processed/pack_v1.0.0.json"
+    },
+    {
+      "version": "1.0.1",
+      "file": "data/processed/pack_v1.0.1.json"
+    }
+  ],
+  "pipeline_stats": {
+    "seed_vocab": 10,
+    "seed_grammar": 3,
+    "verified": 5,
+    "dispute_remaining": 0,
+    "quarantined": 1
+  }
+}
