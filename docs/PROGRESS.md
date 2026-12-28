@@ -36,3 +36,19 @@
 1. 在 GitHub 仓库打开 **Settings → Actions → General → Workflow permissions**，勾选 **Read and write permissions** 并保存。
 2. 将当前仓库代码提交并推送到 GitHub（`git init` / `git add .` / `git commit` / `git push`）。
 3. 推送测试标签 `git tag v0.1.0-test && git push origin v0.1.0-test`（或在 Actions 页面手动点击 `workflow_dispatch`），等待云端自动产出 Windows `.exe` 与 Android `.apk`。
+
+## 阶段 D（GitHub Actions #2 双端产物本地联合实测）
+
+- **测试时间**：2026-12-28（构建：`Release App (Windows & Android) #2`）
+- **产物核对**：解压至 `%TEMP%\nihongo-smoke-test-artifacts`（仓库保持干净）
+  - Windows：`NihongoSmokeTest_0.1.0_x64-setup.exe`（1.79 MB），安装后目录 `C:\Users\30787\AppData\Local\NihongoSmokeTest` 共 2 个文件（8.22 MB），注册表卸载项正常，无敏感目录。
+  - Android：`NihongoSmokeTest-main-debug.apk`（118.16 MB，debug 未 strip 符号库），成功安装至 MuMu 模拟器（`127.0.0.1:16384`，Android 15，`com.android.webview 110.0.5481.154.1`），包名 `io.github.local.nihongosmoketest`。
+- **实测结论**：
+  - **Windows 端（阻塞）**：安装与进程启动正常，但主窗口持续白屏；CDP 探测显示页面停在 `url: ""` 且无 Renderer 进程，测试 `--no-proxy-server` 与 `--disable-gpu` 均未解除（本机 WebView2 Runtime 为 `159.0.4402.78`，日志报 `failed to set WebView dpi awareness of 2`）。受白屏阻塞，Windows 端 WebView 交互项暂无法点选。
+  - **Android 端（主链路通过）**：冷启动 1.14 秒正常渲染，无闪退/404/CORS/JS 控制台报错；“关于 / 状态”页正确显示 `当前运行环境: Tauri App`、`verified=5`、`dispute=0`、`quarantined=1`；点击朗读按预期触发降级提示“当前浏览器不支持 speechSynthesis 语音朗读”。
+- **待确认后修复项**：P0 排查并修复 Windows 端 WebView2 白屏；P1 接入原生 TTS、`tauri-plugin-dialog`/`fs` 替代 `<a download>` 落盘、`tauri-plugin-opener` 外部浏览器打开外链并替换占位 GitHub 纠错地址。
+- **修复落地（待推送触发 Actions #3 云端编译复测）**：
+  - **P0 Windows 白屏**：CDP 实测定位为 WebView2 Renderer 沙盒崩溃（`Render process gone`，加 `--no-sandbox` 即正常加载 `http://tauri.localhost/`）；已在 `src-tauri/tauri.conf.json` 开启 `withGlobalTauri: true` 并为窗口配置 `additionalBrowserArgs: "--no-sandbox"`。
+  - **P1 原生 TTS**：接入 `tauri-plugin-tts = "0.3"` 与 `"tts:default"` 权限，`app.js` 在 Tauri 端优先调用 `plugin:tts|speak`（`ja-JP`），失败时自动回退浏览器 `speechSynthesis`。
+  - **P1 原生文件导出**：`src-tauri/src/lib.rs` 新增 `export_text_file` 命令（桌面端通过 `tauri-plugin-dialog` 弹出原生另存为框落盘，移动端直写下载/应用数据目录并返回路径），`app.js` 优先调用并保留纯浏览器 `<a download>` 回退。
+  - **P2 外链打开与仓库地址修正**：接入 `tauri-plugin-opener = "2"` 与 `open_external_url` 命令，拦截 Tauri 内所有 `http/https` 外链交由系统默认浏览器打开，并将纠错链接更新为 `camel21495-source/nihongo-smoke-test`。

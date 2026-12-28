@@ -4,6 +4,8 @@
   "description": "默认主窗口权限配置",
   "windows": ["main"],
   "permissions": [
-    "core:default"
+    "core:default",
+    "opener:default",
+    "tts:default"
   ]
 }

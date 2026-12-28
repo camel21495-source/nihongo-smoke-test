@@ -8,13 +8,15 @@
     "frontendDist": "../www"
   },
   "app": {
+    "withGlobalTauri": true,
     "windows": [
       {
         "label": "main",
         "title": "日语学习 PWA · 冒烟测试版",
         "width": 1000,
         "height": 760,
-        "resizable": true
+        "resizable": true,
+        "additionalBrowserArgs": "--no-sandbox"
       }
     ],
     "security": {

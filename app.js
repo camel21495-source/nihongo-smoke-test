@@ -135,13 +135,47 @@
     return results;
   }
 
-  function speakJapanese(text) {
+  // 获取 Tauri IPC invoke 方法（需在 tauri.conf.json 开启 withGlobalTauri）
+  function getTauriInvoke() {
+    return window.__TAURI__?.core?.invoke || window.__TAURI_INTERNALS__?.invoke || null;
+  }
+
+  async function speakJapanese(text) {
+    const content = String(text || "").trim();
+    if (!content) return;
+
+    // 1. 在 Tauri 环境中优先使用原生 TTS 插件（解决安卓 WebView 无 speechSynthesis 问题）
+    const invoke = getTauriInvoke();
+    if (isTauriEnv && typeof invoke === "function") {
+      try {
+        await invoke("plugin:tts|speak", {
+          payload: {
+            text: content,
+            language: "ja-JP",
+            voiceId: null,
+            rate: 0.95,
+            pitch: 1.0,
+            volume: 1.0,
+            queueMode: "flush"
+          }
+        });
+        return;
+      } catch (err) {
+        // 原生 TTS 不可用或未安装语音包时，尝试回退到浏览器 speechSynthesis
+        if (!("speechSynthesis" in window)) {
+          showNotice(`原生语音朗读调用失败（${err?.message || err}），请确认系统已安装日语 TTS 语音包。`, true);
+          return;
+        }
+      }
+    }
+
+    // 2. 纯浏览器环境回退使用 Web Speech API
     if (!("speechSynthesis" in window)) {
       showNotice("当前浏览器不支持 speechSynthesis 语音朗读。", true);
       return;
     }
     window.speechSynthesis.cancel();
-    const utter = new SpeechSynthesisUtterance(text);
+    const utter = new SpeechSynthesisUtterance(content);
     utter.lang = "ja-JP";
     utter.rate = 0.95;
     window.speechSynthesis.speak(utter);
@@ -490,18 +524,24 @@
   }
 
   // ==================== 8. 同步与备份（id + updated_at 智能合并） ====================
-  function exportProgressJson() {
+  async function exportProgressJson() {
     const payload = {
       schema: "jp_pwa_progress_v1",
       exported_at: new Date().toISOString(),
       records: state.progress
     };
-    downloadTextFile(
+    const result = await downloadTextFile(
       JSON.stringify(payload, null, 2),
       `jp_progress_backup_${new Date().toISOString().slice(0, 10)}.json`,
       "application/json"
     );
-    showSyncMsg("已导出本地进度 JSON（仅含 id、间隔、时间戳与笔记，不含词库正文）。");
+    if (result.canceled) {
+      showSyncMsg("已取消导出进度 JSON。");
+    } else if (result.path) {
+      showSyncMsg(`已导出本地进度 JSON 至：${result.path}`);
+    } else {
+      showSyncMsg("已导出本地进度 JSON（仅含 id、间隔、时间戳与笔记，不含词库正文）。");
+    }
   }
 
   function importProgressJson(file) {
@@ -536,7 +576,7 @@
     reader.readAsText(file, "utf-8");
   }
 
-  function exportNotesMarkdown() {
+  async function exportNotesMarkdown() {
     const vocabMap = Object.fromEntries((state.pack?.vocab || []).map((w) => [w.id, w]));
     const grammarMap = Object.fromEntries((state.pack?.grammar || []).map((g) => [g.id, g]));
     const lines = [
@@ -561,12 +601,18 @@
         lines.push("");
       }
     }
-    downloadTextFile(
+    const result = await downloadTextFile(
       lines.join("\n"),
       `jp_study_notes_${new Date().toISOString().slice(0, 10)}.md`,
       "text/markdown;charset=utf-8"
     );
-    showSyncMsg("已导出 Markdown 学习笔记。");
+    if (result.canceled) {
+      showSyncMsg("已取消导出 Markdown 学习笔记。");
+    } else if (result.path) {
+      showSyncMsg(`已导出 Markdown 学习笔记至：${result.path}`);
+    } else {
+      showSyncMsg("已导出 Markdown 学习笔记。");
+    }
   }
 
   function renderProgressPreview() {
@@ -615,7 +661,7 @@
         ${Object.entries(counts).map(([k, v]) => `${renderQaBadge(k)} <span class="muted">× ${v}</span>`).join(" ")}
       </div>
       <p class="muted" style="margin-top:10px;">
-        <strong>当前运行环境：</strong>${envLabel}（安卓 WebView 网页 TTS 可能无声，正式版将接入原生 TTS 插件）
+        <strong>当前运行环境：</strong>${envLabel}（已接入原生 TTS、原生文件导出与外部浏览器链接打开）
       </p>
     `;
 
@@ -623,7 +669,7 @@
     const issueBody = encodeURIComponent(
       `### 反馈词条 ID\n- ID: w_0001\n- 数据包版本: v${state.packVersion}\n\n### 问题描述\n（请描述声调、例句或释义需要修订之处）\n`
     );
-    issueLink.href = `https://github.com/example-owner/jp-learning-pwa/issues/new?title=${issueTitle}&body=${issueBody}`;
+    issueLink.href = `https://github.com/camel21495-source/nihongo-smoke-test/issues/new?title=${issueTitle}&body=${issueBody}`;
   }
 
   // ==================== 10. 工具函数与事件绑定 ====================
@@ -637,7 +683,21 @@
     return `<span class="badge badge-warn">QA: 仅底库锚点</span>`;
   }
 
-  function downloadTextFile(content, filename, mime) {
+  async function downloadTextFile(content, filename, mime) {
+    // 在 Tauri 环境中调用后端原生落盘命令，避免 WebView 中 <a download> 静默失效
+    const invoke = getTauriInvoke();
+    if (isTauriEnv && typeof invoke === "function") {
+      try {
+        const savedPath = await invoke("export_text_file", { filename, content });
+        if (!savedPath) {
+          return { canceled: true, path: null };
+        }
+        return { canceled: false, path: String(savedPath) };
+      } catch (err) {
+        showSyncMsg(`原生导出失败，将尝试浏览器下载回退：${err?.message || err}`, true);
+      }
+    }
+
     const blob = new Blob([content], { type: mime });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
@@ -647,6 +707,7 @@
     a.click();
     a.remove();
     URL.revokeObjectURL(url);
+    return { canceled: false, path: null };
   }
 
   function escapeHtml(str) {
@@ -700,8 +761,24 @@
       });
     });
 
-    // 朗读按钮（事件委托）
+    // 朗读按钮与外链拦截（事件委托）
     document.body.addEventListener("click", (e) => {
+      // 在 Tauri 环境中拦截外部 http/https 链接，强制交由系统默认浏览器打开
+      const extLink = e.target.closest("a[href]");
+      if (extLink && isTauriEnv) {
+        const href = extLink.getAttribute("href") || "";
+        if (href.startsWith("https://") || href.startsWith("http://")) {
+          const invoke = getTauriInvoke();
+          if (typeof invoke === "function") {
+            e.preventDefault();
+            invoke("open_external_url", { url: href }).catch((err) => {
+              showNotice(`打开外部链接失败：${err?.message || err}`, true);
+            });
+            return;
+          }
+        }
+      }
+
       const speakBtn = e.target.closest(".btn-speak");
       if (speakBtn) {
         speakJapanese(speakBtn.dataset.speak || "");
