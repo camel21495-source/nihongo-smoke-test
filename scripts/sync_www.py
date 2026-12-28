@@ -73,6 +73,11 @@ def sync_www() -> list[str]:
 
 
 def main() -> int:
+    # 英文版 Windows Runner 默认控制台编码可能为 cp1252，强制切为 UTF-8 避免中文输出报错
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+    if hasattr(sys.stderr, "reconfigure"):
+        sys.stderr.reconfigure(encoding="utf-8", errors="replace")
     copied = sync_www()
     print(f"[sync_www] 已重建 www/，共复制 {len(copied)} 个运行时文件：")
     for rel in copied:

@@ -38,6 +38,8 @@ jobs:
 
       - name: 同步精简运行时目录 www/
         shell: pwsh
+        env:
+          PYTHONUTF8: "1"
         run: python scripts/sync_www.py
 
       - name: 安装前端/Tauri CLI 依赖
@@ -77,22 +79,28 @@ jobs:
 
       - name: 安装 Java 17 (Temurin)
         # 若后续 Tauri 2 生成的 Gradle/AGP 升级要求 Java 21，将下方 java-version 改为 "21"
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: "17"
 
-      - name: 配置 Android SDK 与 NDK
-        uses: android-actions/setup-android@v3
-
-      - name: 安装 Android 平台与 NDK 组件
+      - name: 配置预装 Android SDK 并安装 NDK 组件
+        # ubuntu-latest 已预装 Android SDK 与 sdkmanager，直接复用以避免旧版 setup-android Action 在 Node 24 下失败
         run: |
-          yes | sdkmanager --licenses > /dev/null || true
-          sdkmanager "platform-tools" "platforms;android-${ANDROID_COMPILE_SDK}" "build-tools;${ANDROID_BUILD_TOOLS}" "ndk;${ANDROID_NDK_VERSION}"
+          SDK_ROOT="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
+          SDKMANAGER="$(find "$SDK_ROOT/cmdline-tools" -type f -name sdkmanager 2>/dev/null | sort | tail -n 1)"
+          if [ -z "$SDKMANAGER" ]; then
+            echo "未在 $SDK_ROOT 找到 sdkmanager，请检查 runner 预装路径。"
+            exit 1
+          fi
+          echo "使用 Android SDK: $SDK_ROOT ($SDKMANAGER)"
+          yes | "$SDKMANAGER" --sdk_root="$SDK_ROOT" --licenses > /dev/null || true
+          "$SDKMANAGER" --sdk_root="$SDK_ROOT" "platform-tools" "platforms;android-${ANDROID_COMPILE_SDK}" "build-tools;${ANDROID_BUILD_TOOLS}" "ndk;${ANDROID_NDK_VERSION}"
           # Tauri 2 Android 构建同时依赖 ANDROID_HOME 与 NDK_HOME 环境变量
-          echo "ANDROID_HOME=${ANDROID_SDK_ROOT}" >> "$GITHUB_ENV"
-          echo "NDK_HOME=${ANDROID_SDK_ROOT}/ndk/${ANDROID_NDK_VERSION}" >> "$GITHUB_ENV"
-          echo "ANDROID_NDK_HOME=${ANDROID_SDK_ROOT}/ndk/${ANDROID_NDK_VERSION}" >> "$GITHUB_ENV"
+          echo "ANDROID_HOME=${SDK_ROOT}" >> "$GITHUB_ENV"
+          echo "ANDROID_SDK_ROOT=${SDK_ROOT}" >> "$GITHUB_ENV"
+          echo "NDK_HOME=${SDK_ROOT}/ndk/${ANDROID_NDK_VERSION}" >> "$GITHUB_ENV"
+          echo "ANDROID_NDK_HOME=${SDK_ROOT}/ndk/${ANDROID_NDK_VERSION}" >> "$GITHUB_ENV"
 
       - name: 安装 Rust Stable 及 Android 目标三元组
         uses: dtolnay/rust-toolchain@stable
